@@ -82,7 +82,8 @@ sudo systemctl enable --now zpa-connector
 sudo systemctl status zpa-connector
 tail -f /opt/zscaler/var/log/zpa-connector/zpa-connector.log
 
-2. Zscaler Configuration Matrix
+### 2. Zscaler Configuration Matrix
+
 ComponentConfiguration ObjectApplied Parameters / Logic
 ZPA Connector GroupAWS-SIPA-Connector-GroupDedicated connector pool bound to AWS VPC NAT Gateway
 ZPA Server GroupSIPA-External-Dest-GroupDynamic Discovery: Enabled, mapped to SIPA App Connectors
