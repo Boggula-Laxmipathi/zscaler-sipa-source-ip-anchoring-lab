@@ -46,11 +46,12 @@ A hands-on implementation where I configured **Source IP Anchoring (SIPA)** usin
 +---------------------------------------------------------------------------------------------------------+
 
 ```
-Core Architecture Logic
+### Core Architecture Logic
+
 Deterministic Source Egress: Traffic to sensitive cloud services (e.g., banking portals, vendor platforms, restricted partner consoles) egresses strictly from the trusted corporate Elastic IP (203.0.113.50).
 Cross-Cloud Chaining (ZIA to ZPA): Forwarding Control policies in ZIA redirect matching web categories to a dedicated ZPA Server Group / App Connector Group.
 No Direct Internet Bypass: Users accessing anchored applications cannot bypass location/IP restrictions, even when roaming or working off-network.
-⚙️ What I Built & Configured
+ What I Built & Configured
 AWS VPC Infrastructure: Configured an isolated AWS VPC hosting the ZPA App Connector in a private subnet with outbound routing mapped through a dedicated AWS Elastic IP (EIP) via NAT Gateway.
 App Connector Provisioning: Deployed the ZPA App Connector service on Linux using signed provisioning keys and assigned it to a dedicated SIPA App Connector Group.
 ZPA Configuration for SIPA:
@@ -60,7 +61,7 @@ ZIA Forwarding & Policy Setup:
 Configured Source IP Anchoring Forwarding Control in the ZIA Admin Portal, chaining matching traffic to the mapped ZPA Application Segment.
 Applied granular URL Filtering & Cloud App Policies ensuring inspection before anchoring.
 Identity & Access Verification: Ensured user SAML authentication checks were satisfied prior to initiating SIPA tunnel creation.
-🚀 Practical Implementation Steps
+### Practical Implementation Steps
 1. Dedicated SIPA App Connector Deployment (AWS Private Subnet)
 # Install App Connector on Linux instance
 sudo yum install -y zpa-connector
@@ -80,6 +81,7 @@ sudo systemctl enable --now zpa-connector
 # Check active service status and outbound tunnel connection
 sudo systemctl status zpa-connector
 tail -f /opt/zscaler/var/log/zpa-connector/zpa-connector.log
+
 2. Zscaler Configuration Matrix
 ComponentConfiguration ObjectApplied Parameters / Logic
 ZPA Connector GroupAWS-SIPA-Connector-GroupDedicated connector pool bound to AWS VPC NAT Gateway
@@ -87,7 +89,9 @@ ZPA Server GroupSIPA-External-Dest-GroupDynamic Discovery: Enabled, mapped to SI
 ZPA Application SegmentSIPA-Anchored-Vendor-AppDomain: secure.vendor-portal.corp, Ports: TCP 80, 443, Source IP Anchoring: Enabled
 ZIA Forwarding RuleSIPA-Egress-Forwarding-RuleMatch: Destination Domain/Category | Forward to: SIPA-Anchored-Vendor-App
 ZIA Cloud PolicySecure-Vendor-Access-PolicyRequire SAML Auth, apply SSL Inspection, enforce allowlist
-Testing & Verification
+
+### Testing & Verification
+
 Test 1: Source IP Verification via Anchored Route
 # Execute curl through Zscaler Client Connector session to verify egress IP matches AWS Elastic IP
 curl -s [https://ifconfig.me](https://ifconfig.me)
